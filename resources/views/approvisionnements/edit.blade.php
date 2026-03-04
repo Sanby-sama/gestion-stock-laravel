@@ -1,8 +1,11 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Modifier Approvisionnement
+        </h2>
+    </x-slot>
 
-@section('content')
-
-<h3>Modifier Approvisionnement</h3>
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
 
 <form action="{{ route('approvisionnements.update', $approvisionnement->id) }}" method="POST">
     @csrf
@@ -52,4 +55,5 @@
 
 </form>
 
-@endsection
+</div>
+</x-app-layout>

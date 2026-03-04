@@ -1,8 +1,11 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Modifier Fournisseur
+        </h2>
+    </x-slot>
 
-@section('content')
-
-<h3>Modifier Produit</h3>
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
 
 <form action="{{ route('produits.update',$produit->id) }}" method="POST">
     @csrf
@@ -16,4 +19,5 @@
     <button class="btn btn-primary">Mettre à jour</button>
 </form>
 
-@endsection
+</div>
+</x-app-layout>

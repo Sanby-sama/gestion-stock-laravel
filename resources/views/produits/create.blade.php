@@ -1,8 +1,12 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Ajouter Produit
+        </h2>
+    </x-slot>
 
-@section('content')
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
 
-<h3>Ajouter Produit</h3>
 
 <form action="{{ route('produits.store') }}" method="POST">
     @csrf
@@ -15,4 +19,5 @@
     <button class="btn btn-success">Enregistrer</button>
 </form>
 
-@endsection
+</div>
+</x-app-layout>

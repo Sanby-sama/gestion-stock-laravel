@@ -1,8 +1,11 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Liste des Fournisseurs
+        </h2>
+    </x-slot>
 
-@section('content')
-
-<h3>Liste des Fournisseurs</h3>
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
 
 <a href="{{ route('fournisseurs.create') }}" class="btn btn-primary mb-3">Ajouter</a>
 
@@ -33,4 +36,5 @@
     </tbody>
 </table>
 
-@endsection
+</div>
+</x-app-layout>
