@@ -50,7 +50,7 @@
                             <td class="px-4 py-2">{{ $audit->design_produit }}</td>
                             <td class="px-4 py-2">{{ $audit->qteentree_ancien ?? '-' }}</td>
                             <td class="px-4 py-2">{{ $audit->qteentree_nouv ?? '-' }}</td>
-                            <td class="px-4 py-2">{{ $audit->utilisateur }}</td>
+                            <td class="px-4 py-2">{{ $audit->user->name ?? 'Inconnu' }}</td>
                         </tr>
 
                     @empty

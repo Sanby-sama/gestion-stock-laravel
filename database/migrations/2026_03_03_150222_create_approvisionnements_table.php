@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('produit_id')->constrained()->onDelete('cascade');
             $table->foreignId('fournisseur_id')->constrained()->onDelete('cascade');
             $table->integer('qteentree');
+            $table->foreignId('user_id')->nullable()->constrained()->onDelete('set null');
             $table->timestamps();
         });
     }

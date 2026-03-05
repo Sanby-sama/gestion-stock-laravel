@@ -2,23 +2,27 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class AuditApprovisionnement extends Model
 {
-    // ⚠️ Important : Laravel va chercher la table au pluriel
-    protected $table = 'audit_approvisionnements';
-
-    // ⚠️ On désactive les timestamps car on n'a pas created_at / updated_at
-    public $timestamps = false;
+    use HasFactory;
 
     protected $fillable = [
+        'approvisionnement_id',
         'type_action',
         'date_action',
         'nom_fournisseur',
         'design_produit',
         'qteentree_ancien',
         'qteentree_nouv',
-        'utilisateur'
+        'user_id',
     ];
+
+    // Relation avec l'utilisateur
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

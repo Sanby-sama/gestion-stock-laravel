@@ -6,6 +6,7 @@ use App\Models\Approvisionnement;
 use App\Models\Produit;
 use App\Models\Fournisseur;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class ApprovisionnementController extends Controller
 {
@@ -27,18 +28,23 @@ class ApprovisionnementController extends Controller
     }
 
     public function store(Request $request)
-    {
-        $request->validate([
-            'produit_id' => 'required|exists:produits,id',
-            'fournisseur_id' => 'required|exists:fournisseurs,id',
-            'qteentree' => 'required|integer|min:1',
-        ]);
+{
+    $request->validate([
+        'produit_id' => 'required|exists:produits,id',
+        'fournisseur_id' => 'required|exists:fournisseurs,id',
+        'qteentree' => 'required|integer|min:1',
+    ]);
 
-        Approvisionnement::create($request->all());
+    Approvisionnement::create([
+        'produit_id' => $request->produit_id,
+        'fournisseur_id' => $request->fournisseur_id,
+        'qteentree' => $request->qteentree,
+        'user_id' => Auth::id()
+    ]);
 
-        return redirect()->route('approvisionnements.index')
-            ->with('success','Approvisionnement ajouté.');
-    }
+    return redirect()->route('approvisionnements.index')
+        ->with('success','Approvisionnement ajouté.');
+}
 
     public function edit($id)
     {
@@ -52,19 +58,25 @@ class ApprovisionnementController extends Controller
     }
 
     public function update(Request $request, $id)
-    {
-        $request->validate([
-            'produit_id' => 'required|exists:produits,id',
-            'fournisseur_id' => 'required|exists:fournisseurs,id',
-            'qteentree' => 'required|integer|min:1',
-        ]);
+{
+    $request->validate([
+        'produit_id' => 'required|exists:produits,id',
+        'fournisseur_id' => 'required|exists:fournisseurs,id',
+        'qteentree' => 'required|integer|min:1',
+    ]);
 
-        $approvisionnement = Approvisionnement::findOrFail($id);
-        $approvisionnement->update($request->all());
+    $approvisionnement = Approvisionnement::findOrFail($id);
 
-        return redirect()->route('approvisionnements.index')
-            ->with('success','Approvisionnement modifié.');
-    }
+    $approvisionnement->update([
+        'produit_id' => $request->produit_id,
+        'fournisseur_id' => $request->fournisseur_id,
+        'qteentree' => $request->qteentree,
+        'user_id' => Auth::id()
+    ]);
+
+    return redirect()->route('approvisionnements.index')
+        ->with('success','Approvisionnement modifié.');
+}
 
     public function destroy($id)
     {

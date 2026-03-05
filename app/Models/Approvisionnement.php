@@ -9,7 +9,8 @@ class Approvisionnement extends Model
     protected $fillable = [
         'produit_id',
         'fournisseur_id',
-        'qteentree'
+        'qteentree',
+        'user_id'
     ];
 
     public function produit()
@@ -20,5 +21,10 @@ class Approvisionnement extends Model
     public function fournisseur()
     {
         return $this->belongsTo(Fournisseur::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
     }
 }
